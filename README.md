@@ -8,9 +8,9 @@ The project compares **K-Nearest Neighbours**, **Logistic Regression**, and **Ra
 
 | Notebook | Contents | Run online |
 | --- | --- | --- |
-| [01 · Exploratory Data Analysis](01_EDA_Telco_Churn.ipynb) | Data quality checks, churn distribution, contracts, tenure, and charges | [Open in Colab](https://colab.research.google.com/github/Tharul-Fernando/CM2604-Telco-Customer-Churn/blob/main/01_EDA_Telco_Churn.ipynb) |
-| [02 · Data Preprocessing](02_Data_Preprocessing.ipynb) | Cleaning, feature preparation, encoding, scaling, and train/test splitting | [Open in Colab](https://colab.research.google.com/github/Tharul-Fernando/CM2604-Telco-Customer-Churn/blob/main/02_Data_Preprocessing.ipynb) |
-| [03 · Model Training](03_Model_Training.ipynb) | Pipelines, cross-validation, hyperparameter tuning, evaluation, and coefficient interpretation | [Open in Colab](https://colab.research.google.com/github/Tharul-Fernando/CM2604-Telco-Customer-Churn/blob/main/03_Model_Training.ipynb) |
+| [01 · Exploratory Data Analysis](notebooks/01_EDA_Telco_Churn.ipynb) | Data quality checks, churn distribution, contracts, tenure, and charges | [Open in Colab](https://colab.research.google.com/github/Tharul-Fernando/CM2604-Telco-Customer-Churn/blob/main/notebooks/01_EDA_Telco_Churn.ipynb) |
+| [02 · Data Preprocessing](notebooks/02_Data_Preprocessing.ipynb) | Cleaning, feature preparation, encoding, scaling, and train/test splitting | [Open in Colab](https://colab.research.google.com/github/Tharul-Fernando/CM2604-Telco-Customer-Churn/blob/main/notebooks/02_Data_Preprocessing.ipynb) |
+| [03 · Model Training](notebooks/03_Model_Training.ipynb) | Pipelines, cross-validation, hyperparameter tuning, evaluation, and coefficient interpretation | [Open in Colab](https://colab.research.google.com/github/Tharul-Fernando/CM2604-Telco-Customer-Churn/blob/main/notebooks/03_Model_Training.ipynb) |
 
 ## Methodology
 
@@ -28,20 +28,21 @@ The model-training notebook reports that tuned Logistic Regression achieved the 
 
 The notebook also records that the test split was inspected during an earlier exploratory KNN experiment. Model selection and tuning in the final workflow use training-data cross-validation, but the test set should **not** be described as completely untouched. See the notebook's transparency note for context.
 
-## Running in Google Colab
+## Running the project
 
-1. Open the notebooks using the links above, in numbered order.
-2. Provide `WA_Fn-UseC_-Telco-Customer-Churn.csv` in your own Google Drive. The CSV is not included in this repository.
-3. The notebooks currently mount Google Drive and read from:
+### Google Colab
 
-   ```text
-   /content/drive/MyDrive/ML_Coursework/data/WA_Fn-UseC_-Telco-Customer-Churn.csv
-   ```
+Open the three notebooks using the links above and run the cells in order. Each notebook loads the public CSV directly from this repository. No personal Google Drive access or manual dataset upload is required. An internet connection is needed.
 
-   Create that folder structure or update `file_path` in each notebook to your dataset location.
-4. Run the cells from top to bottom. The notebooks use pandas, NumPy, Matplotlib, Seaborn, and scikit-learn.
+### Local Jupyter
 
-For local Jupyter use, install those libraries plus Jupyter, skip the Google Colab Drive-mount cells, and replace the dataset path with a local path. Dependency versions are not pinned in this repository.
+Clone or download the repository, install the dependencies with `pip install -r requirements.txt`, and open the notebooks in Jupyter. To work offline, replace `file_path` with the path to the included CSV (for example, `../data/WA_Fn-UseC_-Telco-Customer-Churn.csv` when running from the notebooks directory).
+
+### Dataset
+
+The [Telco Customer Churn dataset](data/WA_Fn-UseC_-Telco-Customer-Churn.csv) is the IBM sample CSV, sourced from [IBM's public repository](https://github.com/IBM/telco-customer-churn-on-icp4d/blob/master/data/Telco-Customer-Churn.csv). Its contents were compared with the original coursework CSV and match apart from line endings. The upstream repository is licensed under Apache-2.0; see [dataset licence](data/LICENSE) and [source attribution](data/README.md). The file contains 7,043 customer records.
+
+Dependency versions are minimum compatibility requirements, not a tested lockfile.
 
 ## Project Scope
 
