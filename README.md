@@ -10,7 +10,7 @@ The project compares **K-Nearest Neighbours**, **Logistic Regression**, and **Ra
 | --- | --- | --- |
 | [01 · Exploratory Data Analysis](notebooks/01_EDA_Telco_Churn.ipynb) | Data quality checks, churn distribution, contracts, tenure, and charges | [Open in Colab](https://colab.research.google.com/github/Tharul-Fernando/CM2604-Telco-Customer-Churn/blob/main/notebooks/01_EDA_Telco_Churn.ipynb) |
 | [02 · Data Preprocessing](notebooks/02_Data_Preprocessing.ipynb) | Cleaning, feature preparation, encoding, scaling, and train/test splitting | [Open in Colab](https://colab.research.google.com/github/Tharul-Fernando/CM2604-Telco-Customer-Churn/blob/main/notebooks/02_Data_Preprocessing.ipynb) |
-| [03 · Model Training](notebooks/03_Model_Training.ipynb) | Pipelines, cross-validation, hyperparameter tuning, evaluation, and coefficient interpretation | [Open in Colab](https://colab.research.google.com/github/Tharul-Fernando/CM2604-Telco-Customer-Churn/blob/main/notebooks/03_Model_Training.ipynb) |
+| [03 · Model Training](notebooks/03_Model_Training.ipynb) | Pipelines, cross-validation, hyperparameter tuning, and model evaluation | [Open in Colab](https://colab.research.google.com/github/Tharul-Fernando/CM2604-Telco-Customer-Churn/blob/main/notebooks/03_Model_Training.ipynb) |
 
 ## Methodology
 
@@ -20,11 +20,28 @@ The project compares **K-Nearest Neighbours**, **Logistic Regression**, and **Ra
 - Compare models using five-fold stratified cross-validation and F1-score.
 - Tune hyperparameters with `GridSearchCV` on the training data.
 - Report accuracy, precision, recall, F1-score, ROC-AUC, and confusion matrices.
-- Examine Logistic Regression coefficients as model associations, not causal effects.
 
-## Reported Finding & Limitation
+## Final Results
 
-The model-training notebook reports that tuned Logistic Regression achieved the highest cross-validation F1-score (**0.6288**) among the tested configurations. This is a training cross-validation result, not a held-out test score.
+All three models improved their mean cross-validation F1-score after tuning.
+
+| Model | Baseline CV F1 | Tuned CV F1 |
+| --- | ---: | ---: |
+| K-Nearest Neighbours | 0.5468 | 0.6021 |
+| Logistic Regression | 0.5924 | **0.6288** |
+| Random Forest | 0.5415 | 0.5865 |
+
+### Tuned model performance on the test set
+
+| Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| K-Nearest Neighbours | 0.7835 | 0.5925 | 0.5909 | 0.5917 | 0.8306 |
+| Logistic Regression | 0.7417 | 0.5087 | **0.7861** | **0.6176** | **0.8408** |
+| Random Forest | **0.8020** | **0.6632** | 0.5160 | 0.5805 | 0.8385 |
+
+Logistic Regression was selected using training cross-validation F1-score. It also achieved the highest test F1-score and recall among the tuned models, while Random Forest achieved the highest tuned test accuracy and precision. Precision, recall and F1-score refer to the churn class.
+
+## Limitation
 
 The notebook also records that the test split was inspected during an earlier exploratory KNN experiment. Model selection and tuning in the final workflow use training-data cross-validation, but the test set should **not** be described as completely untouched. See the notebook's transparency note for context.
 
